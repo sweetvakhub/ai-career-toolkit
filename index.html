@@ -68,7 +68,6 @@
       font-weight: 600;
       font-size: 0.95rem;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
     .tab-btn.active {
       background: var(--blue);
@@ -190,9 +189,9 @@
 
   <main>
     <div class="tabs" role="tablist">
-      <button class="tab-btn active" onclick="switchTab('resume', this)">1. Resume Keyword Matcher</button>
-      <button class="tab-btn" onclick="switchTab('interview', this)">2. Mock Interview Simulator</button>
-      <button class="tab-btn" onclick="switchTab('outreach', this)">3. Recruiter Outreach &amp; Follow-Up</button>
+      <button type="button" class="tab-btn active" id="btn-tab-resume">1. Resume Keyword Matcher</button>
+      <button type="button" class="tab-btn" id="btn-tab-interview">2. Mock Interview Simulator</button>
+      <button type="button" class="tab-btn" id="btn-tab-outreach">3. Recruiter Outreach &amp; Follow-Up</button>
     </div>
 
     <section id="tab-resume" class="panel active">
@@ -206,27 +205,27 @@
       <textarea id="jobDesc" placeholder="Paste the job posting text here..."></textarea>
 
       <div class="btn-row">
-        <button class="btn" onclick="buildResumePrompt()">Generate Resume Audit Prompt</button>
-        <button class="btn btn-secondary" onclick="loadSampleJob()">Try Sample IT Job</button>
+        <button type="button" class="btn" id="btn-gen-resume">Generate Resume Audit Prompt</button>
+        <button type="button" class="btn btn-secondary" id="btn-sample-job">Try Sample IT Job</button>
       </div>
 
       <div id="resumeOutput" class="output-box">
         <pre id="resumePromptText"></pre>
-        <button class="btn btn-copy" onclick="copyText('resumePromptText', this)">Copy Prompt for ChatGPT / Claude / Gemini</button>
+        <button type="button" class="btn btn-copy" id="btn-copy-resume">Copy Prompt for ChatGPT / Claude / Gemini</button>
       </div>
     </section>
 
     <section id="tab-interview" class="panel">
       <h2>Interactive Mock Interview Coach (STAR Method)</h2>
-      <p class="desc">Turn any AI assistant into a hiring manager that asks one realistic question at a time and grades your answers using the Situation–Task–Action–Result framework.</p>
+      <p class="desc">Turn any AI assistant into a hiring manager that asks one realistic question at a time and grades your answers using the Situation-Task-Action-Result framework.</p>
 
       <label for="interviewTrack">Select Career Track</label>
       <select id="interviewTrack">
-        <option value="Entry-Level IT Support & Help Desk">Entry-Level IT Support &amp; Help Desk</option>
-        <option value="Data Center & Network Infrastructure">Data Center &amp; Network Infrastructure</option>
-        <option value="Cybersecurity & SOC Analyst">Cybersecurity &amp; SOC Analyst</option>
-        <option value="Cloud & AI Operations">Cloud &amp; AI Operations</option>
-        <option value="General Customer Service & Operations">General Customer Service &amp; Operations</option>
+        <option value="Entry-Level IT Support and Help Desk">Entry-Level IT Support &amp; Help Desk</option>
+        <option value="Data Center and Network Infrastructure">Data Center &amp; Network Infrastructure</option>
+        <option value="Cybersecurity and SOC Analyst">Cybersecurity &amp; SOC Analyst</option>
+        <option value="Cloud and AI Operations">Cloud &amp; AI Operations</option>
+        <option value="General Customer Service and Operations">General Customer Service &amp; Operations</option>
       </select>
 
       <label for="interviewFocus">Interview Focus</label>
@@ -237,12 +236,12 @@
       </select>
 
       <div class="btn-row">
-        <button class="btn" onclick="buildInterviewPrompt()">Generate Mock Interviewer Prompt</button>
+        <button type="button" class="btn" id="btn-gen-interview">Generate Mock Interviewer Prompt</button>
       </div>
 
       <div id="interviewOutput" class="output-box">
         <pre id="interviewPromptText"></pre>
-        <button class="btn btn-copy" onclick="copyText('interviewPromptText', this)">Copy Prompt for ChatGPT / Claude / Gemini</button>
+        <button type="button" class="btn btn-copy" id="btn-copy-interview">Copy Prompt for ChatGPT / Claude / Gemini</button>
       </div>
     </section>
 
