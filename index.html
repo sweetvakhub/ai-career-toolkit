@@ -144,15 +144,7 @@
     .btn:hover { background: var(--blue-dark); }
     .btn-sec { background: #e2e8f0; color: var(--slate); }
     .btn-sec:hover { background: #cbd5e1; }
-    .btn-copy {
-      background: var(--green);
-      color: #ffffff;
-      border: none;
-      padding: 0.7rem 1.2rem;
-      border-radius: 6px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .btn-copy { background: var(--green); color: #ffffff; border: none; padding: 0.7rem 1.2rem; border-radius: 6px; font-weight: 600; cursor: pointer; }
     .output-box {
       display: none;
       background: #f1f5f9;
@@ -191,7 +183,6 @@
       margin-top: 1.5rem;
       color: #1e3a8a;
     }
-    .safety-note ul { margin-left: 1.2rem; margin-top: 0.4rem; }
     .workshop-bar {
       background: #ffffff;
       border: 1px solid #e2e8f0;
@@ -261,7 +252,7 @@
       </div>
     </div>
 
-    <div class="tabs" role="tablist">
+    <div class="tabs">
       <button type="button" class="tab-btn active" onclick="openTab('resume', this)">1. Resume Keyword Matcher</button>
       <button type="button" class="tab-btn" onclick="openTab('interview', this)">2. Mock Interview Simulator</button>
       <button type="button" class="tab-btn" onclick="openTab('outreach', this)">3. Recruiter Outreach</button>
@@ -291,199 +282,3 @@
       </div>
 
       <div id="out-resume" class="output-box">
-        <div class="new-chat-tip"><strong>Important:</strong> Paste this prompt into a <strong>brand-new, blank chat</strong> in ChatGPT, Claude, or Gemini so previous conversation instructions do not interfere.</div>
-        <textarea id="txt-resume" class="prompt-area" readonly></textarea>
-        <button type="button" class="btn-copy" onclick="copyOut('txt-resume', this)">Copy Prompt for ChatGPT / Claude / Gemini</button>
-      </div>
-    </section>
-
-    <section id="interview" class="panel">
-      <h2>Mock Interview Simulator (STAR Method)</h2>
-      <p class="desc">Turn any AI assistant into a hiring manager asking one realistic question at a time and grading your answers.</p>
-
-      <label for="track">Select Career Track</label>
-      <select id="track">
-        <option value="Entry-Level IT Support and Help Desk">Entry-Level IT Support &amp; Help Desk</option>
-        <option value="Data Center and Network Infrastructure">Data Center &amp; Network Infrastructure</option>
-        <option value="Cybersecurity and SOC Analyst">Cybersecurity &amp; SOC Analyst</option>
-        <option value="Cloud and AI Operations">Cloud &amp; AI Operations</option>
-        <option value="General Customer Service and Operations">General Customer Service &amp; Operations</option>
-      </select>
-
-      <label for="focus">Interview Focus</label>
-      <select id="focus">
-        <option value="Balanced mix of behavioral (STAR) and hands-on troubleshooting questions">Balanced Behavioral + Technical Troubleshooting</option>
-        <option value="Behavioral teamwork, conflict resolution, and adaptability questions">Behavioral &amp; Workplace Scenarios Only</option>
-        <option value="Scenario-based technical troubleshooting and escalation questions">Technical Troubleshooting Only</option>
-      </select>
-
-      <div class="btn-row">
-        <button type="button" class="btn" onclick="genInterview()">Generate Mock Interviewer Prompt</button>
-      </div>
-
-      <div id="out-interview" class="output-box">
-        <div class="new-chat-tip"><strong>Important:</strong> Paste this prompt into a <strong>brand-new, blank chat</strong> in ChatGPT, Claude, or Gemini, then reply with your answer to Question #1.</div>
-        <textarea id="txt-interview" class="prompt-area" readonly></textarea>
-        <button type="button" class="btn-copy" onclick="copyOut('txt-interview', this)">Copy Prompt for ChatGPT / Claude / Gemini</button>
-      </div>
-    </section>
-
-    <section id="outreach" class="panel">
-      <h2>Recruiter Networking &amp; Thank-You Builder</h2>
-      <p class="desc">Create a concise, authentic LinkedIn connection note, post-interview thank-you email, or application follow-up.</p>
-
-      <label for="msgType">Message Type</label>
-      <select id="msgType">
-        <option value="LinkedIn connection request to a recruiter or hiring manager (under 280 characters)">LinkedIn Connection Note (Under 280 Characters)</option>
-        <option value="Post-interview thank-you email reinforcing key strengths">Post-Interview Thank-You Email</option>
-        <option value="Follow-up message 5 business days after submitting an application">Application Status Follow-Up</option>
-      </select>
-
-      <label for="ctx">Company Name &amp; Role Context</label>
-      <input type="text" id="ctx" placeholder="e.g., Data Center Technician role at Equinix in Houston" />
-
-      <div class="btn-row">
-        <button type="button" class="btn" onclick="genOutreach()">Generate Outreach Prompt</button>
-      </div>
-
-      <div id="out-outreach" class="output-box">
-        <div class="new-chat-tip"><strong>Important:</strong> Paste this prompt into a <strong>brand-new, blank chat</strong> in ChatGPT, Claude, or Gemini, and replace any [bracketed details] before sending.</div>
-        <textarea id="txt-outreach" class="prompt-area" readonly></textarea>
-        <button type="button" class="btn-copy" onclick="copyOut('txt-outreach', this)">Copy Prompt for ChatGPT / Claude / Gemini</button>
-      </div>
-    </section>
-
-    <div class="safety-note">
-      <strong>Privacy &amp; Troubleshooting Checklist:</strong>
-      <ul>
-        <li>Never paste your street address, phone number, SSN, or ID numbers into public AI tools.</li>
-        <li>If an AI gives an unexpected response (like running a scam check), start a <strong>new chat</strong>&mdash;your previous chat had older instructions saved.</li>
-        <li>If the Copy button is blocked inside a mobile app browser, tap inside the prompt box, choose <strong>Select All &rarr; Copy</strong>, or open this page in Chrome or Safari.</li>
-      </ul>
-    </div>
-
-    <div class="workshop-bar">
-      <div>
-        <strong style="color: var(--navy); display: block; font-size: 1.05rem;">Startonix Community Workshop Hub</strong>
-        <span style="font-size: 0.9rem; color: #475569;">Verify suspicious recruiter messages or share your 90-second workshop feedback below.</span>
-      </div>
-      <div class="workshop-links">
-        <a class="link-pill" href="https://sweetvakhub.github.io/job-scam-triage-kit/" target="_blank" rel="noopener">Open Job-Scam Triage Kit</a>
-        <a class="link-pill feedback" href="https://forms.gle/9kBvh95PCp2AZMJ6A" target="_blank" rel="noopener">Share Workshop Feedback</a>
-        <a class="link-pill primary" href="https://startonixtech.com" target="_blank" rel="noopener">Startonix Tech Solutions</a>
-      </div>
-    </div>
-  </main>
-
-  <footer>
-    <p><strong>AI Career &amp; Interview Readiness Toolkit</strong> &bull; Built by <strong>Valentine Onazi</strong> (Per Scholas Houston Alumnus)</p>
-    <p style="margin-top: 0.35rem;">Powered by <a href="https://startonixtech.com" target="_blank" rel="noopener">Startonix Tech Solutions LLC</a> &bull; Houston, TX &bull; (281) 940-5068 &bull; <a href="mailto:valentine@startonixtech.com">valentine@startonixtech.com</a></p>
-  </footer>
-
-  <script>
-    function openTab(id, btn) {
-      document.querySelectorAll('.panel').forEach(function(p) { p.classList.remove('active'); });
-      document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
-      document.getElementById(id).classList.add('active');
-      btn.classList.add('active');
-    }
-
-    function updateCount() {
-      var len = document.getElementById('jd').value.length;
-      document.getElementById('charCount').textContent = len + ' characters';
-      document.getElementById('charWarn').textContent = len > 6000 ? 'Tip: Keep only job duties & requirements so free AI tools do not cut off your prompt.' : '';
-    }
-
-    function fillSample() {
-      document.getElementById('role').value = 'AI-Enabled IT Support Specialist';
-      document.getElementById('jd').value = 'Provide Tier 1-2 hardware, network, and cloud workspace troubleshooting for hybrid teams. Document tickets clearly in ServiceNow, configure Windows/Linux endpoints, verify phishing alerts, and guide end users on secure productivity tools. CompTIA A+ or Network+ preferred.';
-      updateCount();
-    }
-
-    function scrubPII() {
-      var box = document.getElementById('resumeText');
-      if (!box.value.trim()) {
-        alert('Paste your resume text into the Resume box first, then click Scrub to remove emails and phone numbers.');
-        return;
-      }
-      var cleaned = box.value
-        .replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, '[EMAIL REMOVED]')
-        .replace(/(\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}/g, '[PHONE REMOVED]');
-      box.value = cleaned;
-      alert('Emails and phone numbers replaced with [REMOVED]. Double-check that your street address is also removed before copying.');
-    }
-
-    function genResume() {
-      var r = document.getElementById('role').value.trim() || 'Target Role';
-      var j = document.getElementById('jd').value.trim();
-      var res = document.getElementById('resumeText').value.trim();
-      if (!j) {
-        alert('Please paste a job description first (or click "Try Sample IT Job").');
-        return;
-      }
-
-      var prompt = 'NEW TASK (Ignore any previous instructions in this chat thread):\n' +
-        'Act as an experienced technical recruiter and hiring manager for a ' + r + ' position.\n\n' +
-        'Compare the candidate resume against the Job Description below and provide:\n' +
-        '1. Top 8-10 exact technical and soft-skill keywords from the job description that ATS systems and hiring managers look for.\n' +
-        '2. Which keywords are already strong on the resume vs. missing or buried.\n' +
-        '3. Three rewritten resume bullet points using strong action verbs and measurable impact—strictly using real experience without inventing skills.\n\n' +
-        'JOB DESCRIPTION:\n"""\n' + j + '\n"""\n\n';
-
-      if (res) {
-        prompt += 'CANDIDATE RESUME:\n"""\n' + res + '\n"""\n\nBegin the 3-part Resume Audit now.';
-      } else {
-        prompt += 'Reply "Ready for your resume" first, and wait for me to paste my resume.';
-      }
-
-      document.getElementById('txt-resume').value = prompt;
-      document.getElementById('out-resume').style.display = 'block';
-    }
-
-    function genInterview() {
-      var t = document.getElementById('track').value;
-      var f = document.getElementById('focus').value;
-      var prompt = 'NEW TASK (Ignore any previous instructions in this chat thread):\n' +
-        'Act as a supportive but realistic hiring manager interviewing me for a ' + t + ' role.\n\n' +
-        'Rules for our mock interview:\n' +
-        '- Focus on: ' + f + '.\n' +
-        '- Ask me ONLY ONE question at a time and wait for my response before moving on.\n' +
-        '- After I answer, grade my response on clarity, technical accuracy, and STAR structure (Situation, Task, Action, Result), then show me a stronger 2-sentence upgrade before asking the next question.\n\n' +
-        'Start now with Question #1.';
-      document.getElementById('txt-interview').value = prompt;
-      document.getElementById('out-interview').style.display = 'block';
-    }
-
-    function genOutreach() {
-      var m = document.getElementById('msgType').value;
-      var c = document.getElementById('ctx').value.trim() || 'the company and open role (use [Bracketed Placeholders] where details are needed)';
-      var prompt = 'NEW TASK (Ignore any previous instructions in this chat thread):\n' +
-        'Write 2 concise, natural, non-robotic variations of a ' + m + ' tailored to ' + c + '.\n\n' +
-        'Guidelines:\n' +
-        '- Keep it polite, confident, and focused on practical troubleshooting and problem-solving value.\n' +
-        '- Avoid corporate buzzwords or clichés.';
-      document.getElementById('txt-outreach').value = prompt;
-      document.getElementById('out-outreach').style.display = 'block';
-    }
-
-    function copyOut(id, btn) {
-      var area = document.getElementById(id);
-      area.focus();
-      area.select();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(area.value).then(function() {
-          var old = btn.textContent;
-          btn.textContent = 'Copied! Now paste into a NEW AI chat';
-          setTimeout(function() { btn.textContent = old; }, 2500);
-        }).catch(function() {
-          document.execCommand('copy');
-          btn.textContent = 'Selected! Tap Copy if not copied';
-        });
-      } else {
-        document.execCommand('copy');
-        btn.textContent = 'Selected! Tap Copy if not copied';
-      }
-    }
-  </script>
-</body>
-</html>
