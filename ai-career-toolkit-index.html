@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Career & Interview Readiness Toolkit | Startonix Tech Solutions LLC</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --success: #22c55e;
+      --warning: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 1.25rem;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+    header {
+      text-align: center;
+      padding: 1.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+    header h1 { font-size: 1.75rem; color: var(--accent); margin-bottom: 0.4rem; }
+    header p { color: var(--muted); font-size: 0.95rem; }
+    .guide-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .guide-box h2 { font-size: 1rem; margin-bottom: 0.5rem; color: var(--text); }
+    .guide-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .guide-step strong { color: var(--accent); }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 160px;
+      padding: 0.75rem 1rem;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--text); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+    .panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+    .panel.active { display: block; }
+    .panel h3 { font-size: 1.2rem; margin-bottom: 0.35rem; }
+    .panel .desc { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin: 0.85rem 0 0.35rem; color: #e2e8f0; }
+    input[type="text"], textarea, select {
+      width: 100%;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.7rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    input:focus, textarea:focus, select:focus { outline: 2px solid var(--accent); border-color: transparent; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1rem; }
+    .btn {
+      padding: 0.65rem 1.1rem;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-primary { background: var(--accent); color: #0f172a; }
+    .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+    .btn-secondary { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .btn-success { background: var(--success); color: #052e16; }
+    .output-wrap { margin-top: 1.25rem; }
+    .status-msg { font-size: 0.85rem; color: var(--success); margin-top: 0.45rem; min-height: 1.2rem; }
+    .privacy-badge {
+      display: inline-block;
+      background: rgba(34, 197, 94, 0.12);
+      color: var(--success);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      margin-bottom: 0.75rem;
+    }
+    footer {
+      text-align: center;
+      margin-top: 2.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>AI Career &amp; Interview Readiness Toolkit</h1>
+      <p>Built by Valentine Onazi &bull; Startonix Tech Solutions LLC</p>
+    </header>
+
+    <section class="guide-box" aria-label="Self-Guided Usage Guide">
+      <h2>3-Step Self-Guided Workflow</h2>
+      <div class="guide-steps">
+        <div class="guide-step"><strong>Step 1:</strong> Pick a tab below and paste your target role or resume text (or click <em>Try Sample</em>).</div>
+        <div class="guide-step"><strong>Step 2:</strong> Click <em>Generate Prompt</em> to build a clean, PII-scrubbed AI prompt with a context-reset header.</div>
+        <div class="guide-step"><strong>Step 3:</strong> Copy the prompt and paste it into your preferred AI assistant for tailored career guidance.</div>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="resume-tab" role="tab" aria-selected="true">1. Resume &amp; ATS Audit</button>
+      <button type="button" class="tab-btn" data-tab="interview-tab" role="tab" aria-selected="false">2. Mock Interview Prep</button>
+      <button type="button" class="tab-btn" data-tab="outreach-tab" role="tab" aria-selected="false">3. Networking &amp; Pitch</button>
+    </nav>
+
+    <!-- TAB 1: RESUME AUDIT -->
+    <section id="resume-tab" class="panel active" role="tabpanel">
+      <span class="privacy-badge">Auto-Scrubs Email, Phone &amp; Street Address Locally</span>
+      <h3>One-Step Resume &amp; Job Match Audit</h3>
+      <p class="desc">Paste both your resume and the target job description into one box separated by <code>---</code>, or paste them sequentially.</p>
+      <label for="resume-combo">Resume + Target Job Description</label>
+      <textarea id="resume-combo" placeholder="Paste your resume text here...&#10;&#10;---&#10;&#10;Paste the target job description here..."></textarea>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="btn-gen-resume">Generate Resume Audit Prompt</button>
+        <button type="button" class="btn btn-secondary" id="btn-sample-resume">Try Sample IT Job</button>
+        <button type="button" class="btn btn-secondary" id="btn-clear-resume">Clear</button>
+      </div>
+      <div class="output-wrap">
+        <label for="out-resume">Generated AI Prompt (Ready to Copy)</label>
+        <textarea id="out-resume" readonly placeholder="Your structured, PII-scrubbed prompt will appear here..."></textarea>
+        <div class="btn-row">
+          <button type="button" class="btn btn-success" data-copy="out-resume" data-status="status-resume">Copy Prompt</button>
+        </div>
+        <div class="status-msg" id="status-resume" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: INTERVIEW PREP -->
+    <section id="interview-tab" class="panel" role="tabpanel">
+      <h3>Behavioral &amp; Technical Interview Simulator</h3>
+      <p class="desc">Generate realistic interview questions, STAR-method framing tips, and follow-up drills for any role.</p>
+      <label for="int-role">Target Role Title</label>
+      <input type="text" id="int-role" placeholder="e.g., Data Center Infrastructure Technician, Junior Cloud Support" />
+      <label for="int-focus">Key Skills or Job Requirements</label>
+      <textarea id="int-focus" placeholder="List key technologies, certifications, or responsibilities from the posting..."></textarea>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="btn-gen-interview">Generate Interview Prompt</button>
+        <button type="button" class="btn btn-secondary" id="btn-sample-interview">Try Sample</button>
+        <button type="button" class="btn btn-secondary" id="btn-clear-interview">Clear</button>
+      </div>
+      <div class="output-wrap">
+        <label for="out-interview">Generated AI Prompt (Ready to Copy)</label>
+        <textarea id="out-interview" readonly placeholder="Your interview coaching prompt will appear here..."></textarea>
+        <div class="btn-row">
+          <button type="button" class="btn btn-success" data-copy="out-interview" data-status="status-interview">Copy Prompt</button>
+        </div>
+        <div class="status-msg" id="status-interview" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: NETWORKING & PITCH -->
+    <section id="outreach-tab" class="panel" role="tabpanel">
+      <h3>30-Second Pitch &amp; Recruiter Outreach</h3>
+      <p class="desc">Turn your background into a concise elevator pitch and LinkedIn connection note without sounding generic.</p>
+      <label for="pitch-bg">Your Core Experience &amp; Strengths</label>
+      <textarea id="pitch-bg" placeholder="e.g., 7+ years in IT infrastructure, hardware deployment, CompTIA A+, hands-on AI workflow prototyping..."></textarea>
+      <label for="pitch-goal">Target Role or Company Goal</label>
+      <input type="text" id="pitch-goal" placeholder="e.g., Connecting with a technical recruiter for cloud infrastructure roles" />
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="btn-gen-pitch">Generate Outreach Prompt</button>
+        <button type="button" class="btn btn-secondary" id="btn-sample-pitch">Try Sample</button>
+        <button type="button" class="btn btn-secondary" id="btn-clear-pitch">Clear</button>
+      </div>
+      <div class="output-wrap">
+        <label for="out-pitch">Generated AI Prompt (Ready to Copy)</label>
+        <textarea id="out-pitch" readonly placeholder="Your elevator pitch and outreach prompt will appear here..."></textarea>
+        <div class="btn-row">
+          <button type="button" class="btn btn-success" data-copy="out-pitch" data-status="status-pitch">Copy Prompt</button>
+        </div>
+        <div class="status-msg" id="status-pitch" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Designed &amp; Maintained by <strong>Valentine Onazi</strong> &bull; <strong>Startonix Tech Solutions LLC</strong></p>
+      <p>Questions or workshop inquiries: <a href="mailto:info@startonixtech.com">info@startonixtech.com</a></p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const RESET_HEADER = "[NEW TASK - IGNORE PRIOR CONTEXT AND START FRESH]\n\n";
+
+      function scrubPII(text) {
+        return text
+          .replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, "[EMAIL REDACTED]")
+          .replace(/(\+?1[-.\s]?)?(\(?\d{3}\)?[-.\s]?)\d{3}[-.\s]?\d{4}/g, "[PHONE REDACTED]")
+          .replace(/\b\d{1,5}\s+[A-Za-z0-9.\s]{2,30}\s+(Street|St|Avenue|Ave|Road|Rd|Boulevard|Blvd|Drive|Dr|Lane|Ln|Way|Court|Ct)\b/gi, "[ADDRESS REDACTED]");
+      }
+
+      // Tab switching
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const panels = document.querySelectorAll(".panel");
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          tabButtons.forEach(function (b) {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          panels.forEach(function (p) { p.classList.remove("active"); });
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          const target = document.getElementById(btn.getAttribute("data-tab"));
+          if (target) target.classList.add("active");
+        });
+      });
+
+      // Copy helper with mobile fallback
+      document.querySelectorAll("[data-copy]").forEach(function (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          const outEl = document.getElementById(copyBtn.getAttribute("data-copy"));
+          const statusEl = document.getElementById(copyBtn.getAttribute("data-status"));
+          if (!outEl || !outEl.value.trim()) {
+            if (statusEl) statusEl.textContent = "Generate a prompt first before copying.";
+            return;
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(outEl.value).then(function () {
+              if (statusEl) statusEl.textContent = "Copied to clipboard! Paste into your AI assistant.";
+            }).catch(function () {
+              fallbackCopy(outEl, statusEl);
+            });
+          } else {
+            fallbackCopy(outEl, statusEl);
+          }
+        });
+      });
+
+      function fallbackCopy(textarea, statusEl) {
+        textarea.focus();
+        textarea.select();
+        textarea.setSelectionRange(0, 99999);
+        try {
+          document.execCommand("copy");
+          if (statusEl) statusEl.textContent = "Copied! If paste fails on mobile, tap and hold inside the box above and choose Copy.";
+        } catch (err) {
+          if (statusEl) statusEl.textContent = "Text selected—tap Copy from your device menu.";
+        }
+      }
+
+      // Tab 1 handlers
+      document.getElementById("btn-gen-resume").addEventListener("click", function () {
+        const raw = document.getElementById("resume-combo").value.trim();
+        const status = document.getElementById("status-resume");
+        if (!raw) {
+          status.textContent = "Please paste your resume and job description first, or click Try Sample IT Job.";
+          return;
+        }
+        const cleaned = scrubPII(raw);
+        const prompt = RESET_HEADER +
+          "Act as a senior technical recruiter and ATS optimization specialist. Review the resume and target job description below.\n\n" +
+          "Provide:\n" +
+          "1. Match Score (0-100%) and top 5 missing keywords.\n" +
+          "2. Specific bullet-point rewrites using strong action verbs and measurable impact.\n" +
+          "3. A tailored 3-sentence professional summary aligned to this posting.\n" +
+          "4. Any red flags or formatting issues to fix before applying.\n\n" +
+          "--- INPUT DATA (PII SCRUBBED) ---\n" + cleaned;
+        document.getElementById("out-resume").value = prompt;
+        status.textContent = "Prompt generated and personal contact details scrubbed.";
+      });
+
+      document.getElementById("btn-sample-resume").addEventListener("click", function () {
+        document.getElementById("resume-combo").value =
+          "RESUME:\nIT Infrastructure & Support Specialist | Houston, TX | jane.doe@example.com | (555) 234-5678\n" +
+          "- Deployed and racked server hardware, structured fiber/copper cabling, and verified network port connectivity.\n" +
+          "- Troubleshot Windows/Linux endpoints, Active Directory permissions, and ticket escalations with 98% SLA compliance.\n" +
+          "- Built lightweight browser triage tools to help job seekers spot phishing and tech-support scams.\n\n" +
+          "---\n\n" +
+          "JOB DESCRIPTION:\nData Center Infrastructure Technician - Seeking hands-on technician experienced in server rack installation, " +
+          "hardware diagnostics, fiber patch testing, ticketing workflows, and cross-team documentation.";
+        document.getElementById("status-resume").textContent = "Sample loaded—now click Generate Resume Audit Prompt.";
+      });
+
+      document.getElementById("btn-clear-resume").addEventListener("click", function () {
+        document.getElementById("resume-combo").value = "";
+        document.getElementById("out-resume").value = "";
+        document.getElementById("status-resume").textContent = "";
+      });
+
+      // Tab 2 handlers
+      document.getElementById("btn-gen-interview").addEventListener("click", function () {
+        const role = document.getElementById("int-role").value.trim();
+        const focus = document.getElementById("int-focus").value.trim();
+        const status = document.getElementById("status-interview");
+        if (!role && !focus) {
+          status.textContent = "Enter a target role or click Try Sample.";
+          return;
+        }
+        const prompt = RESET_HEADER +
+          "Act as a hiring manager interviewing candidates for the role of: " + (role || "Technical Specialist") + ".\n" +
+          "Key focus areas: " + (focus || "Core troubleshooting, teamwork, and reliability") + ".\n\n" +
+          "Please:\n" +
+          "1. Ask me 5 realistic interview questions (3 technical/scenario-based, 2 behavioral).\n" +
+          "2. Wait for my answers one by one before grading them, OR give me a concise STAR-method outline for how to structure strong responses.\n" +
+          "3. Highlight 2 smart questions I should ask the interviewer at the end.";
+        document.getElementById("out-interview").value = prompt;
+        status.textContent = "Interview prep prompt ready.";
+      });
+
+      document.getElementById("btn-sample-interview").addEventListener("click", function () {
+        document.getElementById("int-role").value = "Data Center Infrastructure Deployment Specialist";
+        document.getElementById("int-focus").value = "Server rack installation, fiber optic testing, hardware diagnostics, safety compliance, escalation procedures";
+        document.getElementById("status-interview").textContent = "Sample loaded—click Generate Interview Prompt.";
+      });
+
+      document.getElementById("btn-clear-interview").addEventListener("click", function () {
+        document.getElementById("int-role").value = "";
+        document.getElementById("int-focus").value = "";
+        document.getElementById("out-interview").value = "";
+        document.getElementById("status-interview").textContent = "";
+      });
+
+      // Tab 3 handlers
+      document.getElementById("btn-gen-pitch").addEventListener("click", function () {
+        const bg = document.getElementById("pitch-bg").value.trim();
+        const goal = document.getElementById("pitch-goal").value.trim();
+        const status = document.getElementById("status-pitch");
+        if (!bg && !goal) {
+          status.textContent = "Enter your background or click Try Sample.";
+          return;
+        }
+        const prompt = RESET_HEADER +
+          "Act as a career communications coach. Using my background below, write:\n" +
+          "1. A confident 30-second spoken elevator pitch.\n" +
+          "2. A LinkedIn connection request message (strictly under 280 characters).\n" +
+          "3. A short follow-up email after submitting an application.\n\n" +
+          "My Background: " + scrubPII(bg || "IT support and infrastructure specialist") + "\n" +
+          "Target Goal: " + (goal || "Connecting with hiring managers for technical roles");
+        document.getElementById("out-pitch").value = prompt;
+        status.textContent = "Outreach prompt ready.";
+      });
+
+      document.getElementById("btn-sample-pitch").addEventListener("click", function () {
+        document.getElementById("pitch-bg").value = "7+ years in IT infrastructure and network support, hands-on data center hardware deployment, Computer Science student, and creator of free AI literacy tools for job seekers.";
+        document.getElementById("pitch-goal").value = "Reaching out to technical recruiters for infrastructure and cloud support roles";
+        document.getElementById("status-pitch").textContent = "Sample loaded—click Generate Outreach Prompt.";
+      });
+
+      document.getElementById("btn-clear-pitch").addEventListener("click", function () {
+        document.getElementById("pitch-bg").value = "";
+        document.getElementById("pitch-goal").value = "";
+        document.getElementById("out-pitch").value = "";
+        document.getElementById("status-pitch").textContent = "";
+      });
+    })();
+  </script>
+</body>
+</html>
